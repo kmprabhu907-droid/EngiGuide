@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User Profiles (Read by authenticated users, Write by owner or Admin)
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update, delete: if request.auth != null && (request.auth.uid == userId || isAdmin());
+    }
+    
+    // Public Educational Content (Read by all students, write only by Admin)
+    match /branches/{branchId} { allow read: if true; allow write: if isAdmin(); }
+    match /subjects/{subjectId} { allow read: if true; allow write: if isAdmin(); }
+    match /topics/{topicId} { allow read: if true; allow write: if isAdmin(); }
+    match /quizzes/{quizId} { allow read: if true; allow write: if isAdmin(); }
+    match /questions/{questionId} { allow read: if true; allow write: if isAdmin(); }
+    match /projects/{projectId} { allow read: if true; allow write: if isAdmin(); }
+    match /roadmaps/{roadmapId} { allow read: if true; allow write: if isAdmin(); }
+    match /colleges/{collegeId} { allow read: if true; allow write: if isAdmin(); }
+    match /announcements/{announcementId} { allow read: if true; allow write: if isAdmin(); }
+
+    // User Progress, Resumes, Bookmarks & Quiz History (Strict Owner Access)
+    match /user_progress/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /resumes/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /bookmarks/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /timetables/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /deadlines/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /attendance_records/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /quiz_history/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      match /attempts/{attemptId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Admin Helper Function
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+  }
+}

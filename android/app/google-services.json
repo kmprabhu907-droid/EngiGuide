@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "163030657361",
+    "project_id": "engiguide-65e61",
+    "storage_bucket": "engiguide-65e61.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:163030657361:android:43626c7c36dd61dbd44b70",
+        "android_client_info": {
+          "package_name": "com.example.engiguide"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-e0gS2SFCTpn5Q5Lax1H6FNauQePZzEQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
