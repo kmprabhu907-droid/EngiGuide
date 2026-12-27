@@ -1,18 +1,68 @@
-# EngiGuide – Engineering Student Guidance Platform
+# EngiGuide: The Student Engineering Companion
 
-**Designed & Developed by KM Prabhu**
-
-EngiGuide is a cross-platform Android and Web companion built with **Flutter 3.50.3** and **Dart 3.14.3** to help B.Tech / B.E. engineering students unify daily campus execution, college discovery, core subject learning, and placement readiness.
+**Mini Project — Department of Computer Science & Engineering (Data Science)**  
+**Ballari Institute of Technology & Management (BITM), Ballari**  
+*(Autonomous Institute under Visvesvaraya Technological University, Belagavi | 2026–2027)*
 
 - **Live Web App (GitHub Pages)**: https://kmprabhu907-droid.github.io/EngiGuide/
-- **Repository**: https://github.com/kmprabhu907-droid/EngiGuide
+- **GitHub Repository**: https://github.com/kmprabhu907-droid/EngiGuide
 - **Mini Project Report (PDF)**: [report/EngiGuide_Mini_Project_Report.pdf](report/EngiGuide_Mini_Project_Report.pdf)
+
+---
+
+## Project Team & Guidance
+
+### Project Associates
+
+| Name | USN |
+| :--- | :--- |
+| **K. M. Prabhu** | `3BR24CD039` |
+| **L. Ullas Chouhan** | `3BR24CD048` |
+| **Shoyab Akthar** | `3BR25CD400` |
+| **N Manikanta** | `3BR24CD066` |
+
+- **Under the Guidance of**: **Mr Rakesh**, Project Guide, Dept. of CSE (Data Science), BITM, Ballari
+- **Head of Department**: **Dr. Aradhana D**
+- **Principal**: **Dr. Yadavalli Basavaraj**
+
+---
+
+## Output Screenshots
+
+### Login Screen (`Figure 7.1` in Report)
+![Login Screen](screenshots/login_screen.jpg)
+
+### Today Dashboard
+![Today Dashboard](screenshots/today_dashboard.jpg)
+
+### Planner Dashboard
+![Planner Dashboard](screenshots/planner_dashboard.jpg)
+
+### College Explorer (`Figure 7.2` in Report)
+![College Explorer](screenshots/college_explorer.jpg)
+
+### Learn Dashboard (`Figure 7.3` in Report)
+![Learn Dashboard](screenshots/learn_dashboard.jpg)
+
+### Practice and Quizzes (`Figure 7.4` in Report)
+![Practice and Quizzes](screenshots/practice_and_quizzes.jpg)
+
+### Career Dashboard (`Figure 7.5` in Report)
+![Career Dashboard](screenshots/career_dashboard.jpg)
+
+### Placement Preparation Hub (`Figure 7.6` in Report)
+![Placement Preparation Hub](screenshots/placement_preparation_hub.jpg)
+
+### Top Company Placement Guides (`Figure 7.7` in Report)
+![Top Company Placement Guides](screenshots/top_company_placement_guides.jpg)
+
+*(Additional Today browser & desktop captures are also archived in [screenshots/](screenshots/).)*
 
 ---
 
 ## Implemented Modules
 
-- **Today Dashboard (`Today`)**: Adaptive daily view displaying the current/next class, inline one-tap attendance controls (with class start-time guard), chronological daily agenda, upcoming/overdue deadlines, compact attendance gauge, Exam Sprint task card, and quick **Explore colleges** shortcut.
+- **Today Dashboard (`Today`)**: Adaptive daily workspace displaying the current/next class, inline one-tap attendance controls (with class start-time guard), chronological daily agenda, upcoming/overdue deadlines, compact attendance gauge, Exam Sprint task card, and quick **Explore colleges** shortcut.
 - **Planner Hub (`Planner`)**:
   - **Timetable Manager**: Weekly recurring schedules, date-specific room changes & cancellations, **On-Device ML Kit OCR** screenshot import (`TimetableOcrParser`), and privacy-stripped JSON timetable export/import (`TimetableSharingService`).
   - **One-Tap Delta Attendance Tracker**: Preserves student-entered historical baselines, prevents double-taps, supports corrections (`Present` / `Absent` / `Cancelled`), and computes classes needed or safely skippable against target percentage.
@@ -21,7 +71,7 @@ EngiGuide is a cross-platform Android and Web companion built with **Flutter 3.5
   - **CGPA / SGPA Calculator**: Weighted credit calculations, percentage conversion (`CGPA * 9.5`), and target next-semester SGPA simulator.
 - **College Explorer (`Colleges`)**: Search, filter (28 States + 8 UTs, Institute Type, Tier, Branch, Exam), sort (Rank, Package, ROI), and compare up to 3 institutes across **240 Indian engineering colleges** (IITs, NITs, IIITs, GFTIs, State Government, Private).
 - **Learn Hub (`Learn`)**: 40 engineering branch guides, semester syllabus tracker, multi-language DSA tracker (`Python`, `C`, `C++`, `Java`), timed MCQ quizzes across 12 categories with weak-topic detection (`avg < 55%`), and an AI Tutor client interface.
-- **Career Hub (`Career`)**: Deterministic skill-gap engine (`CareerActionEngine`), 16 careers, 34 skills, 12 project guides, interactive roadmaps, Career OS analytics, and a client-side 6-template vector **PDF Resume Studio** (`pdf` + `printing`).
+- **Career Hub (`Career`)**: Deterministic skill-gap engine (`CareerActionEngine`), 16 careers, 34 skills, 12 project guides, interactive roadmaps, Career OS analytics, Placement Preparation Hub, and a client-side 6-template vector **PDF Resume Studio** (`pdf` + `printing`).
 
 ---
 
