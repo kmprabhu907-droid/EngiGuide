@@ -1,11 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 class ErrorHandlingService {
   static String getFriendlyMessage(dynamic error) {
     if (error == null) return 'An unexpected error occurred. Please try again.';
 
-    if (error is FirebaseAuthException) {
-      switch (error.code.toLowerCase()) {
+    if (error is FirebaseException) {
+      final normalizedCode =
+          error.code.toLowerCase().replaceFirst('auth/', '').replaceAll('_', '-');
+      switch (normalizedCode) {
         case 'operation-not-allowed':
           return 'Email & Password sign-in is disabled in Firebase Console (Authentication -> Sign-in method). Enable Email/Password there or use Google Sign-In.';
         case 'invalid-email':
@@ -25,11 +28,16 @@ class ErrorHandlingService {
         case 'network-request-failed':
           return 'Network connection issue. Please check your internet connection and try again.';
         case 'popup-closed-by-user':
+        case 'cancelled-popup-request':
           return 'Google Sign-In was cancelled before completing.';
+        case 'popup-blocked':
+          return 'Google Sign-In popup was blocked by your browser. Please allow popups for this site and try again.';
         case 'unauthorized-domain':
-          return 'This domain is not authorized for Firebase Authentication.';
+          return 'Google Sign-In is not authorized for this website domain yet. Add this domain under Firebase Console (Authentication -> Settings -> Authorized domains), or continue with Guest Mode.';
         case 'account-exists-with-different-credential':
           return 'An account already exists with this email using a different sign-in method.';
+        case 'internal-error':
+          return 'Authentication service returned an internal error. On the live web app, check Authorized Domains and enabled sign-in methods in Firebase Console, or try Guest Mode.';
       }
     }
 
@@ -65,11 +73,20 @@ class ErrorHandlingService {
     if (errStr.contains('too-many-requests') || errStr.contains('too_many_attempts')) {
       return "Too many attempts. Please wait a moment before trying again.";
     }
-    if (errStr.contains('popup-closed-by-user') || errStr.contains('sign_in_canceled')) {
+    if (errStr.contains('popup-closed-by-user') ||
+        errStr.contains('popup_closed_by_user') ||
+        errStr.contains('cancelled-popup-request') ||
+        errStr.contains('cancelled_popup_request') ||
+        errStr.contains('sign_in_canceled')) {
       return 'Google Sign-In was cancelled before completing.';
     }
-    if (errStr.contains('unauthorized-domain')) {
-      return 'This domain is not authorized for Firebase Authentication.';
+    if (errStr.contains('popup-blocked') || errStr.contains('popup_blocked')) {
+      return 'Google Sign-In popup was blocked by your browser. Please allow popups for this site and try again.';
+    }
+    if (errStr.contains('unauthorized-domain') ||
+        errStr.contains('unauthorized_domain') ||
+        errStr.contains('unauthorized domain')) {
+      return 'Google Sign-In is not authorized for this website domain yet. Add this domain under Firebase Console (Authentication -> Settings -> Authorized domains), or continue with Guest Mode.';
     }
     if (errStr.contains('api 10') || errStr.contains('apiexception: 10')) {
       return 'Google Sign-In requires Android SHA-1 to be configured in Firebase Console.';

@@ -4,9 +4,10 @@
 **Ballari Institute of Technology & Management (BITM), Ballari**  
 *(Autonomous Institute under Visvesvaraya Technological University, Belagavi | 2026–2027)*
 
-- **Live Web App (GitHub Pages)**: https://kmprabhu907-droid.github.io/EngiGuide/
+- **Live Web App (GitHub Pages)**: https://kmprabhu907-droid.github.io/EngiGuide/ *(case-sensitive path: `EngiGuide`)*
 - **GitHub Repository**: https://github.com/kmprabhu907-droid/EngiGuide
-- **Mini Project Report (PDF)**: [report/EngiGuide_Mini_Project_Report.pdf](report/EngiGuide_Mini_Project_Report.pdf)
+- **Mini Project Report (PDF — Direct Open)**: https://kmprabhu907-droid.github.io/EngiGuide/report/EngiGuide_Mini_Project_Report.pdf
+- **Mini Project Report (GitHub View / Raw Download)**: [View on GitHub](report/EngiGuide_Mini_Project_Report.pdf) · [Direct Download](https://github.com/kmprabhu907-droid/EngiGuide/raw/main/report/EngiGuide_Mini_Project_Report.pdf)
 
 ---
 

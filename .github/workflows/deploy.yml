@@ -37,6 +37,10 @@ jobs:
 
       - name: Build Flutter Web bundle
         run: flutter build web --release --base-href "/EngiGuide/"
+      - name: Include Mini Project Report PDF in GitHub Pages site
+        run: |
+          mkdir -p build/web/report
+          cp report/EngiGuide_Mini_Project_Report.pdf build/web/report/EngiGuide_Mini_Project_Report.pdf
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

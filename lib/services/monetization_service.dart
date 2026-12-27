@@ -13,7 +13,7 @@ class MonetizationService {
   static const String interstitialAdUnitIdAndroid = 'ca-app-pub-3940256099942544/1033173712';
 
   Future<void> initializeAdMob() async {
-    if (_isInitialized) return;
+    if (kIsWeb || _isInitialized) return;
     try {
       await MobileAds.instance.initialize();
       _isInitialized = true;
@@ -27,6 +27,7 @@ class MonetizationService {
   InterstitialAd? _interstitialAd;
 
   void loadInterstitialAd() {
+    if (kIsWeb) return;
     InterstitialAd.load(
       adUnitId: interstitialAdUnitIdAndroid,
       request: const AdRequest(),
@@ -44,6 +45,7 @@ class MonetizationService {
   }
 
   void showInterstitialAdIfLoaded() {
+    if (kIsWeb) return;
     if (_interstitialAd != null) {
       _interstitialAd!.show();
       _interstitialAd = null;

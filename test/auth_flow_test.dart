@@ -242,6 +242,26 @@ void main() {
       expect(rawMsg, contains('Email/Password'));
     });
 
+    test('ErrorHandlingService explains unauthorized domain and web popup auth errors clearly', () {
+      final domainEx = FirebaseAuthException(code: 'auth/unauthorized-domain');
+      expect(
+        ErrorHandlingService.getFriendlyMessage(domainEx),
+        contains('Authorized domains'),
+      );
+
+      final cancelledEx = FirebaseAuthException(code: 'cancelled-popup-request');
+      expect(
+        ErrorHandlingService.getFriendlyMessage(cancelledEx),
+        contains('cancelled'),
+      );
+
+      final blockedEx = FirebaseAuthException(code: 'popup-blocked');
+      expect(
+        ErrorHandlingService.getFriendlyMessage(blockedEx),
+        contains('popup was blocked'),
+      );
+    });
+
     test('AuthService.signOut still signs out Firebase even if GoogleSignIn throws', () async {
       final fakeFirebaseAuth = FakeFirebaseAuth();
       final authService = AuthService(

@@ -65,11 +65,13 @@ void main() async {
     }
   }
 
-  // Initialize Google AdMob Service safely
-  try {
-    await MonetizationService().initializeAdMob();
-  } catch (e) {
-    debugPrint('AdMob Init error: $e');
+  // Initialize Google AdMob Service safely on mobile platforms only
+  if (!kIsWeb) {
+    try {
+      await MonetizationService().initializeAdMob();
+    } catch (e) {
+      debugPrint('AdMob Init error: $e');
+    }
   }
 
   final authProvider = AuthProvider();
