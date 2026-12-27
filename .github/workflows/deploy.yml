@@ -36,7 +36,7 @@ jobs:
         run: flutter test test/auth_flow_test.dart test/dashboard_redesign_test.dart test/unit_test.dart
 
       - name: Build Flutter Web bundle
-        run: flutter build web --release --base-href "/engiguide-flutter/"
+        run: flutter build web --release --base-href "/EngiGuide/"
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

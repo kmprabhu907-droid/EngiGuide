@@ -4,8 +4,8 @@
 
 EngiGuide is a cross-platform Android and Web companion built with **Flutter 3.50.3** and **Dart 3.14.3** to help B.Tech / B.E. engineering students unify daily campus execution, college discovery, core subject learning, and placement readiness.
 
-- **Live Web App (GitHub Pages)**: https://kmprabhu907-droid.github.io/engiguide-flutter/
-- **Repository**: https://github.com/kmprabhu907-droid/engiguide-flutter
+- **Live Web App (GitHub Pages)**: https://kmprabhu907-droid.github.io/EngiGuide/
+- **Repository**: https://github.com/kmprabhu907-droid/EngiGuide
 - **Mini Project Report (PDF)**: [report/EngiGuide_Mini_Project_Report.pdf](report/EngiGuide_Mini_Project_Report.pdf)
 
 ---
