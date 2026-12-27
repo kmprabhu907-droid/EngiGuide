@@ -6,6 +6,7 @@ EngiGuide is a cross-platform Android and Web companion built with **Flutter 3.5
 
 - **Live Web App (GitHub Pages)**: https://kmprabhu907-droid.github.io/engiguide-flutter/
 - **Repository**: https://github.com/kmprabhu907-droid/engiguide-flutter
+- **Mini Project Report (PDF)**: [report/EngiGuide_Mini_Project_Report.pdf](report/EngiGuide_Mini_Project_Report.pdf)
 
 ---
 
